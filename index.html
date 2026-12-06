@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atomos</title>
+    <meta name="description" content="Real-time Hartree–Fock in the browser: drag an atom and the molecule re-solves; orbitals, density and electrostatic potential on the GPU, validated against PySCF and experiment." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <a class="home" href="https://ylfeid.xyz/">ylfeid</a>
+        <span class="slash">/</span>
+        <h1>Atomos</h1>
+        <span class="meta">quantum chemistry · 2026</span>
+      </div>
+      <nav class="views" id="molecules" aria-label="Molecule"></nav>
+      <div class="transport">
+        <button id="btn-relax" title="Optimise the geometry with analytic gradients (O)">relax</button>
+        <button id="btn-vibrate" title="Harmonic frequencies and IR spectrum (V)">vibrate</button>
+        <button id="btn-reset" title="Back to the experimental geometry (R)">reset</button>
+        <button id="btn-shot" title="Save the view as PNG (P)">screenshot</button>
+        <a href="./validation.html">validation</a>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="viewport" id="viewport">
+        <canvas id="scene"></canvas>
+        <canvas id="overlay"></canvas>
+        <div class="hud tl">
+          <span id="hud-mol">–</span>
+          <span id="hud-orb" class="dim">–</span>
+        </div>
+        <div class="hud tr">
+          <span id="hud-task"></span>
+        </div>
+        <div class="hud br legend" id="legend"></div>
+      </div>
+      <p class="status">
+        E <b id="s-energy">–</b> Eh <span class="sep">·</span> <b id="s-nbf">–</b> basis functions
+        <span class="sep">·</span> SCF <b id="s-iter">–</b> iterations <span class="sep">·</span> solve <b id="s-time">–</b>
+        <span class="sep">·</span> <b id="s-rate">–</b> solves/s <span class="sep">·</span> grid <b id="s-grid">–</b>
+        <span id="s-state" class="state"></span>
+      </p>
+    </main>
+
+    <div class="deck">
+      <section class="panel">
+        <h2>Orbitals <span class="sub" id="orb-sub"></span></h2>
+        <canvas class="ladder" id="ladder"></canvas>
+        <p class="note">Click a level to draw it. Copper is the positive lobe, blue the negative. Degenerate levels sit side by side.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Display</h2>
+        <ul class="rows">
+          <li><span class="k">Show</span><span class="toggle" id="display"><button data-value="orbital">orbital</button><button data-value="density">density</button><button data-value="esp">ESP</button><button data-value="none">atoms</button></span></li>
+          <li><span class="k">Isovalue</span><input id="in-iso" type="range" min="-3" max="-0.7" step="0.01" value="-1.3" /><output id="out-iso" class="v"></output></li>
+          <li><span class="k">Basis</span><span class="toggle" id="basis"><button data-value="sto-3g">STO-3G</button><button data-value="6-31g">6-31G</button><button data-value="6-31g*">6-31G*</button></span></li>
+          <li><span class="k">Method</span><span class="toggle" id="method"><button data-value="rhf">RHF</button><button data-value="uhf">UHF</button></span></li>
+          <li><span class="k">Grid</span><span class="toggle" id="quality"><button data-value="48">coarse</button><button data-value="72">medium</button><button data-value="100">fine</button></span></li>
+          <li><span class="k">Labels</span><span class="toggle" id="labels"><button data-value="none">none</button><button data-value="symbols">atoms</button><button data-value="charges">charges</button></span></li>
+        </ul>
+        <p class="note" id="display-note"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Properties <span class="sub" id="prop-sub"></span></h2>
+        <ul class="rows" id="props"></ul>
+        <div class="scroll"><table class="grid" id="charges"></table></div>
+      </section>
+
+      <section class="panel wide">
+        <h2>Energy <span class="sub" id="scan-sub"></span></h2>
+        <div class="chips"><button id="btn-scan" class="primary" title="Scan the coordinate with the current method and basis (S)">scan</button></div>
+        <canvas class="chart tall" id="chart-scan"></canvas>
+        <p class="note" id="scan-note"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Geometry <span class="sub" id="geo-sub"></span></h2>
+        <div class="scroll"><table class="grid" id="geometry"></table></div>
+        <p class="note" id="geo-note"></p>
+      </section>
+
+      <section class="panel wide">
+        <h2>Vibrations <span class="sub" id="vib-sub"></span></h2>
+        <canvas class="chart" id="chart-ir"></canvas>
+        <div class="scroll"><table class="grid" id="modes"></table></div>
+        <p class="note" id="vib-note">Vibrate computes the Hessian by finite differences of analytic gradients at the current geometry. Relax first: away from a minimum the frequencies have no meaning.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Molecule</h2>
+        <ul class="rows text" id="mol-info"></ul>
+      </section>
+
+      <section class="panel half method">
+        <h2>Method</h2>
+        <p>
+          Hartree–Fock in Gaussian basis sets (STO-3G, 6-31G, 6-31G* with Cartesian d, from the Basis Set Exchange). Integrals by
+          McMurchie–Davidson in double precision on the CPU, in a Web Worker with a pool of helpers that each hold a stripe of
+          the shell quartets. SCF with DIIS from a superposition of atomic densities, or from the previous density while you drag;
+          level shifting and damping take over when DIIS stalls. Analytic gradients drive a quasi-Newton optimiser; the Hessian
+          comes from finite differences of those gradients.
+        </p>
+        <p>
+          The GPU evaluates every basis function on a grid (orbital, or density summed over occupied orbitals), extracts the
+          isosurface with marching cubes in a compute shader, and computes the electrostatic potential from the density written as
+          Hermite Gaussians. The validation page compares every number here with PySCF, NIST CCCBDB and experiment.
+        </p>
+      </section>
+
+      <section class="panel half">
+        <h2>Sources</h2>
+        <div class="scroll"><table class="grid text" id="sources"></table></div>
+      </section>
+    </div>
+
+    <footer class="keys">
+      <span>drag an atom to move it · drag to orbit · right-drag pan · wheel zoom</span>
+      <span><kbd>↑</kbd> <kbd>↓</kbd> orbital</span>
+      <span><kbd>O</kbd> relax</span>
+      <span><kbd>V</kbd> vibrate</span>
+      <span><kbd>S</kbd> scan</span>
+      <span><kbd>R</kbd> reset</span>
+      <span><kbd>P</kbd> screenshot</span>
+      <a href="https://github.com/ylfeid/atomos">source ↗</a>
+    </footer>
+
+    <div class="unsupported" id="unsupported" hidden>
+      <div>
+        <h2>WebGPU is not available</h2>
+        <p id="unsupported-reason">Atomos draws orbitals and densities with WebGPU: use a recent Chrome or Edge, Safari 26+, or a recent Firefox.</p>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
