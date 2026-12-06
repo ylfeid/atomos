@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 326" width="760" height="326" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="11">
+<rect width="760" height="326" fill="#fcfcfb"/>
+<line x1="8" y1="20" x2="26" y2="20" stroke="#1baf7a" stroke-width="2"/>
+<text x="32" y="24" fill="#52514e">exact</text>
+<line x1="73" y1="20" x2="91" y2="20" stroke="#eb6834" stroke-width="2"/>
+<text x="97" y="24" fill="#52514e">RHF</text>
+<line x1="125.6" y1="20" x2="143.6" y2="20" stroke="#2a78d6" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="149.6" y="24" fill="#52514e">UHF</text>
+<text x="48" y="42" font-weight="600" fill="#0b0b0b">H₂ in 6-31G</text>
+<line x1="48" x2="748" y1="233.0" y2="233.0" stroke="#e8e7e3"/>
+<text x="43" y="236.5" text-anchor="end" fill="#52514e">−1.1</text>
+<line x1="48" x2="748" y1="196.0" y2="196.0" stroke="#e8e7e3"/>
+<text x="43" y="199.5" text-anchor="end" fill="#52514e">−1.0</text>
+<line x1="48" x2="748" y1="159.0" y2="159.0" stroke="#e8e7e3"/>
+<text x="43" y="162.5" text-anchor="end" fill="#52514e">−0.9</text>
+<line x1="48" x2="748" y1="122.0" y2="122.0" stroke="#e8e7e3"/>
+<text x="43" y="125.5" text-anchor="end" fill="#52514e">−0.8</text>
+<line x1="48" x2="748" y1="85.0" y2="85.0" stroke="#e8e7e3"/>
+<text x="43" y="88.5" text-anchor="end" fill="#52514e">−0.7</text>
+<line x1="48" x2="748" y1="48.0" y2="48.0" stroke="#e8e7e3"/>
+<text x="43" y="51.5" text-anchor="end" fill="#52514e">−0.6</text>
+<line x1="91.8" x2="91.8" y1="270" y2="273" stroke="#c9c8c2"/>
+<text x="91.8" y="284" text-anchor="middle" fill="#52514e">1</text>
+<line x1="164.7" x2="164.7" y1="270" y2="273" stroke="#c9c8c2"/>
+<text x="164.7" y="284" text-anchor="middle" fill="#52514e">2</text>
+<line x1="237.6" x2="237.6" y1="270" y2="273" stroke="#c9c8c2"/>
+<text x="237.6" y="284" text-anchor="middle" fill="#52514e">3</text>
+<line x1="310.5" x2="310.5" y1="270" y2="273" stroke="#c9c8c2"/>
+<text x="310.5" y="284" text-anchor="middle" fill="#52514e">4</text>
+<line x1="383.4" x2="383.4" y1="270" y2="273" stroke="#c9c8c2"/>
+<text x="383.4" y="284" text-anchor="middle" fill="#52514e">5</text>
+<line x1="456.3" x2="456.3" y1="270" y2="273" stroke="#c9c8c2"/>
+<text x="456.3" y="284" text-anchor="middle" fill="#52514e">6</text>
+<line x1="529.3" x2="529.3" y1="270" y2="273" stroke="#c9c8c2"/>
+<text x="529.3" y="284" text-anchor="middle" fill="#52514e">7</text>
+<line x1="602.2" x2="602.2" y1="270" y2="273" stroke="#c9c8c2"/>
+<text x="602.2" y="284" text-anchor="middle" fill="#52514e">8</text>
+<line x1="675.1" x2="675.1" y1="270" y2="273" stroke="#c9c8c2"/>
+<text x="675.1" y="284" text-anchor="middle" fill="#52514e">9</text>
+<line x1="748.0" x2="748.0" y1="270" y2="273" stroke="#c9c8c2"/>
+<text x="748.0" y="284" text-anchor="middle" fill="#52514e">10</text>
+<clipPath id="c0"><rect x="48" y="48" width="700" height="222"/></clipPath>
+<g clip-path="url(#c0)">
+<polyline fill="none" stroke="#1baf7a" stroke-width="1.5" stroke-linejoin="round" points="48.0,-129.5 55.3,20.9 62.6,110.8 69.9,167.2 77.2,203.4 84.5,226.9 91.8,242.1 99.0,251.5 106.3,257.0 113.6,259.8 120.9,260.6 128.2,260.0 135.5,258.4 142.8,256.1 150.1,253.4 157.4,250.3 164.7,247.1 172.0,243.8 179.3,240.4 186.5,237.1 193.8,233.9 201.1,230.8 208.4,227.7 215.7,224.9 223.0,222.2 230.3,219.6 237.6,217.2 244.9,215.0 252.2,212.9 259.5,211.1 266.8,209.3 274.0,207.8 281.3,206.4 288.6,205.1 295.9,204.0 303.2,203.0 310.5,202.1 325.1,200.6 339.7,199.4 354.2,198.6 368.8,197.9 383.4,197.4 398.0,197.0 412.6,196.8 427.2,196.6 441.8,196.4 456.3,196.3 492.8,196.1 507.4,196.1 514.7,196.1 543.8,196.1 638.6,196.0 748.0,196.0"/>
+<polyline fill="none" stroke="#eb6834" stroke-width="1.5" stroke-linejoin="round" points="55.3,-1.8 62.6,90.5 69.9,148.4 77.2,185.7 84.5,209.7 91.8,225.1 99.0,234.5 106.3,239.9 113.6,242.4 120.9,242.9 128.2,242.0 135.5,240.0 150.1,234.2 164.7,227.0 179.3,219.3 193.8,211.5 208.4,203.8 223.0,196.3 237.6,189.2 252.2,182.5 266.8,176.1 281.3,170.1 295.9,164.5 310.5,159.2 347.0,147.6 383.4,138.0 419.9,130.1 456.3,123.7 529.3,114.5 602.2,108.8 748.0,102.8"/>
+<polyline fill="none" stroke="#2a78d6" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4" points="55.3,-1.8 62.6,90.5 69.9,148.4 77.2,185.7 84.5,209.7 91.8,225.1 99.0,234.5 106.3,239.9 113.6,242.4 120.9,242.9 128.2,242.0 135.5,240.0 150.1,234.2 164.7,227.0 179.3,219.3 193.8,212.1 208.4,207.0 223.0,203.4 237.6,200.9 252.2,199.1 266.8,197.8 281.3,196.9 295.9,196.3 310.5,195.8 347.0,195.2 383.4,194.9 419.9,194.8 456.3,194.7 529.3,194.7 602.2,194.7 748.0,194.7"/>
+</g>
+<text x="748" y="42" text-anchor="end" fill="#52514e">E (Eh)</text>
+<text x="752" y="322" text-anchor="end" fill="#52514e">R (a₀)</text>
+</svg>
