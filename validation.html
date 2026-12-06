@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Atomos · Validation</title>
+    <title>atomos · Validation</title>
     <meta name="description" content="The Atomos Hartree–Fock code against Szabo & Ostlund, PySCF, NIST CCCBDB, experimental frequencies and the exact H₂ curve." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="theme-color" content="#000000" />
@@ -14,20 +14,20 @@
       <div class="brand">
         <a class="home" href="https://ylfeid.xyz/">ylfeid</a>
         <span class="slash">/</span>
-        <h1>Atomos</h1>
+        <h1>atomos</h1>
         <span class="meta">validation suite</span>
       </div>
       <div class="transport">
-        <button id="btn-run" title="Run every case in this browser">run all</button>
+        <button id="btn-run" title="run every case in this browser">run all</button>
         <a href="./index.html">lab</a>
       </div>
     </header>
 
     <section class="intro">
     <p class="suite-intro">
-      Every card runs the same TypeScript as the lab, in a worker, and compares it with an independent answer: the
+      every card runs the same TypeScript as the lab, in a worker, and compares it with an independent answer: the
       textbook, PySCF on the same basis and geometry, NIST CCCBDB, experiment, and the exact H₂ curve. <code>npm test</code>
-      runs the same cases in CI. The PySCF cards take a few minutes because they solve every molecule in every basis twice.
+      runs the same cases in CI. the PySCF cards take a few minutes because they solve every molecule in every basis twice.
       <span class="suite-summary" id="summary"></span>
     </p>
     </section>

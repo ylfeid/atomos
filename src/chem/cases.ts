@@ -113,7 +113,7 @@ const szaboCase: Case = {
   id: 'szabo',
   title: 'Szabo & Ostlund: H₂ and HeH⁺ in STO-3G',
   description:
-    'Minimal-basis results printed in Modern Quantum Chemistry (Dover 1996): H₂ at R = 1.4 a₀ (§3.5.2, ζ = 1.24) and HeH⁺ at R = 1.4632 a₀ (Appendix B program, ζ_He = 2.0925, ζ_H = 1.24; its printed output, as distributed by CCL). H₂ limits are half a unit in the last printed place. The program does not renormalise the contraction (with these six-digit coefficients its norm is 1 + 1.4e-6), so neither does this case; S₁₂ then agrees to 1e-9. It evaluates F₀ through the Abramowitz–Stegun erf approximation (|error| < 1.5e-7), which moves H^core by up to 1.5e-7 and the two-electron integrals, and so the energies, by a few µEh; those rows allow 1e-5.',
+    'minimal-basis results printed in Modern Quantum Chemistry (Dover 1996): H₂ at R = 1.4 a₀ (§3.5.2, ζ = 1.24) and HeH⁺ at R = 1.4632 a₀ (Appendix B program, ζ_He = 2.0925, ζ_H = 1.24; its printed output, as distributed by CCL). H₂ limits are half a unit in the last printed place. the program does not renormalise the contraction (with these six-digit coefficients its norm is 1 + 1.4e-6), so neither does this case; S₁₂ then agrees to 1e-9. it evaluates F₀ through the Abramowitz–Stegun erf approximation (|error| < 1.5e-7), which moves H^core by up to 1.5e-7 and the two-electron integrals, and so the energies, by a few µEh; those rows allow 1e-5.',
   run: async () => {
     const h2 = await scf(buildBasis([{ z: 1, xyz: [0, 0, 0] }, { z: 1, xyz: [0, 0, 1.4] }], SO_BASIS), TIGHT);
     const heh = await scf(buildBasis([{ z: 2, xyz: [0, 0, 0] }, { z: 1, xyz: [0, 0, 1.4632] }], SO_BASIS), { charge: 1, ...TIGHT });
@@ -137,7 +137,7 @@ const szaboCase: Case = {
     ];
     return {
       metrics: rows.map(([label, v, ref, lim]) => ({ label, value: Math.abs(v - ref), limit: lim, unit: label.includes('S₁₂') ? '' : 'Eh' })),
-      tables: [{ head: ['quantity', 'Atomos', 'Szabo & Ostlund'], rows: rows.map(([l, v, r]) => [l, v.toFixed(7), String(r)]) }],
+      tables: [{ head: ['quantity', 'atomos', 'Szabo & Ostlund'], rows: rows.map(([l, v, r]) => [l, v.toFixed(7), String(r)]) }],
       plots: [],
     };
   },
@@ -187,7 +187,7 @@ export const comparePyscf = async (m: InputMol, basis: BasisName, method: Method
 const pyscfCase = (basis: BasisName): Case => ({
   id: `pyscf-${basis}`,
   title: `PySCF reference: ${basis.toUpperCase()}`,
-  description: `RHF and UHF for every bundled molecule at its experimental geometry against ${pyscfRef.program} (conv_tol ${pyscfRef.settings.conv_tol}, Cartesian d, same basis JSON). Energies, every orbital energy, Mulliken charges, the dipole (a.u., origin 0) and the analytic gradient (Eh/a₀).`,
+  description: `RHF and UHF for every bundled molecule at its experimental geometry against ${pyscfRef.program} (conv_tol ${pyscfRef.settings.conv_tol}, Cartesian d, same basis JSON). energies, every orbital energy, Mulliken charges, the dipole (a.u., origin 0) and the analytic gradient (Eh/a₀).`,
   run: async (env) => {
     const rows: string[][] = [];
     const worst = { dE: 0, dEps: 0, dMu: 0, dQ: 0, dG: 0 };
@@ -215,9 +215,9 @@ const pyscfCase = (basis: BasisName): Case => ({
 
 const scanCase: Case = {
   id: 'scans',
-  title: 'Bond and angle scans, RHF/6-31G*',
+  title: 'bond and angle scans, RHF/6-31G*',
   description:
-    'The live energy panel’s scans, out to stretched bonds where plain DIIS struggles, each point started from the previous density as in the app. Compared point by point with PySCF (each point also from its predecessor).',
+    'the live energy panel’s scans, out to stretched bonds where plain DIIS struggles, each point started from the previous density as in the app. compared point by point with PySCF (each point also from its predecessor).',
   run: async (env) => {
     const rows: string[][] = [];
     let worst = 0;
@@ -244,7 +244,7 @@ const scanCase: Case = {
           yLabel: 'E (Eh)',
           series: [
             { label: 'PySCF', x: ref.values, y: ref.rhf, style: 'line', color: 3 },
-            { label: 'Atomos', x: ref.values, y: ours, style: 'points', color: 1 },
+            { label: 'atomos', x: ref.values, y: ours, style: 'points', color: 1 },
           ],
         });
     }
@@ -312,7 +312,7 @@ const geometryCase: Case = {
   id: 'geometry',
   title: 'HF/6-31G* equilibrium geometries',
   description:
-    'Relax (BFGS on analytic gradients, |g| < 1e-6 Eh/a₀) from the experimental geometry. Compared with PySCF + geomeTRIC on the same surface, and with the HF/6-31G* geometries in NIST CCCBDB (printed to 4 decimals). Experiment (the starting geometry, with its source in the molecule list) is shown for scale: Hartree–Fock bonds come out short because HF lacks correlation.',
+    'relax (BFGS on analytic gradients, |g| < 1e-6 Eh/a₀) from the experimental geometry. compared with PySCF + geomeTRIC on the same surface, and with the HF/6-31G* geometries in NIST CCCBDB (printed to 4 decimals). experiment (the starting geometry, with its source in the molecule list) is shown for scale: Hartree–Fock bonds come out short because HF lacks correlation.',
   run: async (env) => {
     const rows: string[][] = [];
     let dPy = 0, dPyA = 0, dCc = 0, dCcA = 0, steps = 0;
@@ -349,7 +349,7 @@ const geometryCase: Case = {
         { label: 'most BFGS steps', value: steps },
       ],
       tables: [
-        { head: ['coordinate', 'Atomos', 'PySCF', 'CCCBDB HF', 'experiment', 'Atomos − exp'], rows },
+        { head: ['coordinate', 'atomos', 'PySCF', 'CCCBDB HF', 'experiment', 'atomos − exp'], rows },
         { head: ['* not scored against CCCBDB'], rows: Object.entries(CCCBDB_OUTLIERS).map(([, why]) => [why]) },
       ],
       plots: [],
@@ -375,8 +375,8 @@ const FREQ_SKIP = new Set(['c6h6']);
 
 const frequencyCase: Case = {
   id: 'frequencies',
-  title: 'Harmonic frequencies and IR intensities',
-  description: `Hessian by central differences (±0.0025 a₀) of analytic gradients at the relaxed HF/6-31G* geometry; IR intensities from dipole derivatives on the same displacements. Compared with PySCF’s analytic Hessian, with CCCBDB’s HF/6-31G* frequencies, and, scaled by CCCBDB’s factor ${SCALE}, with experimental fundamentals. CCCBDB rounds to whole cm⁻¹ and comes from another program’s optimisation, so it allows 5 cm⁻¹ (worst: HF and HCN ν₁, 1–4 cm⁻¹) where PySCF, run on the same footing, allows 0.5. Benzene is left out here (72 gradients); the lab computes it on request.`,
+  title: 'harmonic frequencies and IR intensities',
+  description: `Hessian by central differences (±0.0025 a₀) of analytic gradients at the relaxed HF/6-31G* geometry; IR intensities from dipole derivatives on the same displacements. compared with PySCF’s analytic Hessian, with CCCBDB’s HF/6-31G* frequencies, and, scaled by CCCBDB’s factor ${SCALE}, with experimental fundamentals. CCCBDB rounds to whole cm⁻¹ and comes from another program’s optimisation, so it allows 5 cm⁻¹ (worst: HF and HCN ν₁, 1–4 cm⁻¹) where PySCF, run on the same footing, allows 0.5. benzene is left out here (72 gradients); the lab computes it on request.`,
   run: async (env) => {
     const rows: string[][] = [];
     let dPy = 0, dInt = 0, dCc = 0;
@@ -410,7 +410,7 @@ const frequencyCase: Case = {
           xLabel: 'wavenumber (cm⁻¹)',
           yLabel: 'km/mol',
           series: [
-            { label: 'Atomos (scaled)', x: uniq.flatMap((u) => [u.freq * SCALE, u.freq * SCALE, NaN]), y: uniq.flatMap((u) => [0, u.ir, NaN]), style: 'line', color: 1 },
+            { label: 'atomos (scaled)', x: uniq.flatMap((u) => [u.freq * SCALE, u.freq * SCALE, NaN]), y: uniq.flatMap((u) => [0, u.ir, NaN]), style: 'line', color: 1 },
             { label: 'experiment', x: cm.exp_fundamentals.map((e) => e.fundamental), y: cm.exp_fundamentals.map(() => 0), style: 'points', color: 2 },
           ],
         });
@@ -425,7 +425,7 @@ const frequencyCase: Case = {
         { label: 'scaled vs experiment, RMS', value: rmsPct, unit: '%' },
         { label: 'scaled vs experiment, worst', value: Math.max(...errs.map(Math.abs)), unit: '%' },
       ],
-      tables: [{ head: ['mode', 'sym', 'Atomos', 'CCCBDB HF', 'IR km/mol', `× ${SCALE}`, 'experiment', 'Δ'], rows }],
+      tables: [{ head: ['mode', 'sym', 'atomos', 'CCCBDB HF', 'IR km/mol', `× ${SCALE}`, 'experiment', 'Δ'], rows }],
       plots,
     };
   },
@@ -435,7 +435,7 @@ const h2Case: Case = {
   id: 'h2',
   title: 'H₂ dissociation: RHF fails, UHF fixes it',
   description:
-    'RHF forces both electrons into one spatial orbital, so at long range half the wavefunction is H⁺ + H⁻ and the energy rises far above two H atoms. UHF breaks spin symmetry beyond the Coulson–Fischer point and goes to two H atoms, at the cost of spin contamination. Exact curve: Sims & Hagstrom (2006) to 6 a₀ and Kołos & Wolniewicz (1965) beyond.',
+    'RHF forces both electrons into one spatial orbital, so at long range half the wavefunction is H⁺ + H⁻ and the energy rises far above two H atoms. UHF breaks spin symmetry beyond the Coulson–Fischer point and goes to two H atoms, at the cost of spin contamination. exact curve: Sims & Hagstrom (2006) to 6 a₀ and Kołos & Wolniewicz (1965) beyond.',
   run: async () => {
     const plots: Plot[] = [];
     const metrics: Metric[] = [];

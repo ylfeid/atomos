@@ -758,10 +758,10 @@ class App {
 
   updateDisplayNote() {
     const notes: Record<Display, string> = {
-      orbital: 'One molecular orbital, drawn at ±isovalue (a.u.).',
-      density: 'Total electron density ρ at the isovalue (e/a₀³).',
-      esp: 'Electrostatic potential on the ρ = 0.002 e/a₀³ surface, ±0.06 Eh/e: copper is electron-rich (negative), blue electron-poor.',
-      none: 'Atoms and bonds only.',
+      orbital: 'one molecular orbital, drawn at ±isovalue (a.u.).',
+      density: 'total electron density ρ at the isovalue (e/a₀³).',
+      esp: 'electrostatic potential on the ρ = 0.002 e/a₀³ surface, ±0.06 Eh/e: copper is electron-rich (negative), blue electron-poor.',
+      none: 'atoms and bonds only.',
     };
     $('display-note').textContent = notes[this.display];
     const leg = $('legend');
@@ -872,10 +872,10 @@ class App {
     const s = this.sol!;
     const mu = Math.hypot(...s.dipole);
     const rows: [string, string][] = [
-      ['Energy', `${fmtE(s.energy)} Eh`],
+      ['energy', `${fmtE(s.energy)} Eh`],
       ['HOMO–LUMO gap', s.nalpha < s.nmo ? `${((s.eps[0][s.nalpha] - s.eps[0][s.nalpha - 1]) * HARTREE_EV).toFixed(2)} eV` : '–'],
-      ['Dipole', `${(mu * DEBYE).toFixed(3)} D`],
-      ['Point group', s.pointGroup],
+      ['dipole', `${(mu * DEBYE).toFixed(3)} D`],
+      ['point group', s.pointGroup],
       ['SCF', `${s.iterations} it · ${s.strategy}${s.converged ? '' : ' · not converged'}`],
     ];
     if (s.spin2 !== undefined) rows.push(['⟨S²⟩', s.spin2.toFixed(4)]);
@@ -904,17 +904,17 @@ class App {
       t.append(tr);
     }
     $('geo-sub').textContent = this.mol.geometry;
-    $('geo-note').textContent = `Experiment: ${this.mol.source}. Relax at HF/6-31G* shortens most bonds by 0.01–0.02 Å: Hartree–Fock misses electron correlation.`;
+    $('geo-note').textContent = `experiment: ${this.mol.source}. relax at HF/6-31G* shortens most bonds by 0.01–0.02 Å: Hartree–Fock misses electron correlation.`;
   }
 
   renderMolInfo() {
     const m = this.mol;
     const rows: [string, string][] = [
-      ['Name', m.name],
-      ['Formula', m.formula],
-      ['Charge, multiplicity', `${m.charge}, ${m.multiplicity}`],
-      ['Geometry', m.geometry],
-      ['Source', m.source],
+      ['name', m.name],
+      ['formula', m.formula],
+      ['charge, multiplicity', `${m.charge}, ${m.multiplicity}`],
+      ['geometry', m.geometry],
+      ['source', m.source],
     ];
     $('mol-info').innerHTML = rows.map(([k, v]) => `<li><span class="k">${k}</span><span class="v">${v}</span></li>`).join('');
     this.renderGeometry();
@@ -950,7 +950,7 @@ class App {
           ys.push(this.scan!.y[k]);
         }
       });
-      series.unshift({ label: `Atomos ${this.scan.method.toUpperCase()}/${BASIS_SETS[this.scan.basis].name}`, color: '--series-1', x: xs, y: ys, dots: true });
+      series.unshift({ label: `atomos ${this.scan.method.toUpperCase()}/${BASIS_SETS[this.scan.basis].name}`, color: '--series-1', x: xs, y: ys, dots: true });
     }
     for (const s of series) for (let k = 0; k < s.y.length; k++) e0 = Math.min(e0, s.y[k]);
     const xNow = measure(this.atoms, isBond ? 'r' : 'a', spec.atoms);
@@ -960,12 +960,12 @@ class App {
       yUnit: ' Eh',
       xRange: [spec.from, spec.to],
       markers: [{ x: xNow, label: 'now' }],
-      emptyText: 'Scan runs the current method and basis along this coordinate',
+      emptyText: 'scan runs the current method and basis along this coordinate',
     });
     $('scan-note').textContent =
       m.id === 'h2'
         ? 'RHF keeps both electrons paired and dissociates to H⁺ + H⁻ as well as 2H, so it rises far above the exact curve; UHF breaks spin symmetry past the Coulson–Fischer point (≈1.2 Å) and goes to two H atoms.'
-        : `The scan starts from the current geometry and moves ${isBond ? 'one bond' : 'the angle symmetrically'}; the dashed reference uses the experimental geometry, so they coincide only before you move atoms. Stretched bonds are where RHF fails and the SCF needs its fallbacks.`;
+        : `the scan starts from the current geometry and moves ${isBond ? 'one bond' : 'the angle symmetrically'}; the dashed reference uses the experimental geometry, so they coincide only before you move atoms. stretched bonds are where RHF fails and the SCF needs its fallbacks.`;
     void e0;
   }
 
@@ -976,7 +976,7 @@ class App {
     t.replaceChildren();
     const markers = exp.map((e) => ({ x: e.fundamental, label: '' }));
     if (!v) {
-      this.charts.ir.draw({ series: [], xLabel: 'wavenumber (cm⁻¹)', xRange: [400, 4200], emptyText: 'Vibrate to compute the IR spectrum', markers });
+      this.charts.ir.draw({ series: [], xLabel: 'wavenumber (cm⁻¹)', xRange: [400, 4200], emptyText: 'vibrate to compute the IR spectrum', markers });
       $('vib-sub').textContent = '';
       return;
     }
@@ -1027,17 +1027,17 @@ class App {
     });
     const imag = v.modes.filter((m) => m.frequency < 0).length;
     $('vib-sub').textContent = `${v.modes.length} modes${imag ? ` · ${imag} imaginary: not a minimum` : ''}`;
-    $('vib-note').textContent = `Click a mode to ${reducedMotion.matches ? 'show its displacements' : 'animate it'}. Harmonic HF frequencies run about 10% high; CCCBDB's HF/6-31G* factor ${SCALE} brings them near the measured fundamentals (marked).${this.basis !== '6-31g*' || this.method !== 'rhf' ? ' The scale factor is fitted for RHF/6-31G*.' : ''}`;
+    $('vib-note').textContent = `click a mode to ${reducedMotion.matches ? 'show its displacements' : 'animate it'}. harmonic HF frequencies run about 10% high; CCCBDB's HF/6-31G* factor ${SCALE} brings them near the measured fundamentals (marked).${this.basis !== '6-31g*' || this.method !== 'rhf' ? ' The scale factor is fitted for RHF/6-31G*.' : ''}`;
   }
 
   fillSources() {
     const rows: [string, string, string?][] = [
-      ['Basis sets', `${Object.values(BASIS_SETS).map((b) => b.source).join('; ')}`, 'https://www.basissetexchange.org'],
-      ['Reference program', `${pyscfRef.program}, generated ${pyscfRef.generated} (scripts/reference.py)`, 'https://pyscf.org'],
-      ['Geometries, frequencies', `${cccbdb.source}, retrieved ${cccbdb.retrieved}`, cccbdb.url],
+      ['basis sets', `${Object.values(BASIS_SETS).map((b) => b.source).join('; ')}`, 'https://www.basissetexchange.org'],
+      ['reference program', `${pyscfRef.program}, generated ${pyscfRef.generated} (scripts/reference.py)`, 'https://pyscf.org'],
+      ['geometries, frequencies', `${cccbdb.source}, retrieved ${cccbdb.retrieved}`, cccbdb.url],
       ['H₂ exact curve', 'Sims & Hagstrom, J. Chem. Phys. 124, 094101 (2006); Kołos & Wolniewicz, J. Chem. Phys. 43, 2429 (1965)'],
-      ['Textbook', 'Szabo & Ostlund, Modern Quantum Chemistry (Dover 1996)'],
-      ['Integrals', 'McMurchie & Davidson, J. Comput. Phys. 26, 218 (1978); Helgaker, Jørgensen & Olsen, Molecular Electronic-Structure Theory (2000)'],
+      ['textbook', 'Szabo & Ostlund, Modern Quantum Chemistry (Dover 1996)'],
+      ['integrals', 'McMurchie & Davidson, J. Comput. Phys. 26, 218 (1978); Helgaker, Jørgensen & Olsen, Molecular Electronic-Structure Theory (2000)'],
     ];
     $('sources').innerHTML = rows.map(([k, v, url]) => `<tr><td>${k}</td><td>${url ? `<a href="${url}">${v}</a>` : v}</td></tr>`).join('');
   }
@@ -1054,7 +1054,7 @@ const download = (name: string, blob: Blob) => {
 const init = async () => {
   if (!navigator.gpu) return fail();
   const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
-  if (!adapter) return fail('No suitable GPU adapter was found.');
+  if (!adapter) return fail('no suitable GPU adapter was found.');
   const device = await adapter.requestDevice({
     requiredLimits: {
       maxStorageBufferBindingSize: Math.min(adapter.limits.maxStorageBufferBindingSize, 256 * 2 ** 20),
@@ -1062,7 +1062,7 @@ const init = async () => {
     },
   });
   device.lost.then((info) => {
-    if (info.reason !== 'destroyed') fail(`The GPU device was lost: ${info.message}`);
+    if (info.reason !== 'destroyed') fail(`the GPU device was lost: ${info.message}`);
   });
   const renderer = new Renderer(device, $<HTMLCanvasElement>('scene'));
   const app = new App(renderer);

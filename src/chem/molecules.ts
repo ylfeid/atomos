@@ -106,52 +106,52 @@ const CCCBDB = 'NIST CCCBDB, Release 22 (May 2022), experimental geometry';
 
 export const MOLECULES: Molecule[] = [
   {
-    id: 'h2', name: 'Hydrogen', formula: 'H₂', charge: 0, multiplicity: 1,
+    id: 'h2', name: 'hydrogen', formula: 'H₂', charge: 0, multiplicity: 1,
     atoms: diatomic('H', 'H', 0.7414), geometry: 'r = 0.7414 Å', source: `${CCCBDB} (Huber & Herzberg 1979)`,
     scan: { kind: 'bond', atoms: [0, 1], from: 0.4, to: 4.0, steps: 37 },
   },
   {
-    id: 'heh+', name: 'Helium hydride ion', formula: 'HeH⁺', charge: 1, multiplicity: 1,
+    id: 'heh+', name: 'helium hydride ion', formula: 'HeH⁺', charge: 1, multiplicity: 1,
     atoms: diatomic('He', 'H', 1.4632 * BOHR), geometry: 'R = 1.4632 a₀ (Szabo & Ostlund)', source: 'Szabo & Ostlund, Modern Quantum Chemistry, §3.5.2',
     scan: { kind: 'bond', atoms: [0, 1], from: 0.5, to: 3.0, steps: 26 },
   },
   {
-    id: 'lih', name: 'Lithium hydride', formula: 'LiH', charge: 0, multiplicity: 1,
+    id: 'lih', name: 'lithium hydride', formula: 'LiH', charge: 0, multiplicity: 1,
     atoms: diatomic('Li', 'H', 1.5949), geometry: 'r = 1.5949 Å', source: `${CCCBDB} (Huber & Herzberg 1979)`,
     scan: { kind: 'bond', atoms: [0, 1], from: 1.1, to: 4.0, steps: 30 },
   },
   {
-    id: 'hf', name: 'Hydrogen fluoride', formula: 'HF', charge: 0, multiplicity: 1,
+    id: 'hf', name: 'hydrogen fluoride', formula: 'HF', charge: 0, multiplicity: 1,
     atoms: diatomic('F', 'H', 0.9168), geometry: 'r = 0.9168 Å', source: `${CCCBDB} (Huber & Herzberg 1979)`,
     scan: { kind: 'bond', atoms: [0, 1], from: 0.6, to: 3.0, steps: 25 },
   },
   {
-    id: 'h2o', name: 'Water', formula: 'H₂O', charge: 0, multiplicity: 1,
+    id: 'h2o', name: 'water', formula: 'H₂O', charge: 0, multiplicity: 1,
     atoms: bent('O', 'H', 0.9572, 104.52), geometry: 'r(OH) = 0.9572 Å, ∠HOH = 104.52°', source: 'Benedict, Gailar & Plyler, J. Chem. Phys. 24, 1139 (1956)',
     scan: { kind: 'angle', atoms: [1, 0, 2], from: 80, to: 180, steps: 26 },
   },
   {
-    id: 'nh3', name: 'Ammonia', formula: 'NH₃', charge: 0, multiplicity: 1,
+    id: 'nh3', name: 'ammonia', formula: 'NH₃', charge: 0, multiplicity: 1,
     atoms: pyramid(1.0124, 106.67), geometry: 'r(NH) = 1.0124 Å, ∠HNH = 106.67°', source: `${CCCBDB} (Herzberg 1966)`,
     scan: { kind: 'bond', atoms: [0, 1], from: 0.7, to: 2.5, steps: 19 },
   },
   {
-    id: 'ch4', name: 'Methane', formula: 'CH₄', charge: 0, multiplicity: 1,
+    id: 'ch4', name: 'methane', formula: 'CH₄', charge: 0, multiplicity: 1,
     atoms: tetrahedron(1.087), geometry: 'r(CH) = 1.087 Å, Td', source: `${CCCBDB} (Hirota 1979)`,
     scan: { kind: 'bond', atoms: [0, 1], from: 0.75, to: 2.5, steps: 19 },
   },
   {
-    id: 'n2', name: 'Nitrogen', formula: 'N₂', charge: 0, multiplicity: 1,
+    id: 'n2', name: 'nitrogen', formula: 'N₂', charge: 0, multiplicity: 1,
     atoms: diatomic('N', 'N', 1.0977), geometry: 'r = 1.0977 Å', source: `${CCCBDB} (Huber & Herzberg 1979)`,
     scan: { kind: 'bond', atoms: [0, 1], from: 0.85, to: 2.4, steps: 32 },
   },
   {
-    id: 'co', name: 'Carbon monoxide', formula: 'CO', charge: 0, multiplicity: 1,
+    id: 'co', name: 'carbon monoxide', formula: 'CO', charge: 0, multiplicity: 1,
     atoms: diatomic('C', 'O', 1.1283), geometry: 'r = 1.1283 Å', source: `${CCCBDB} (Huber & Herzberg 1979)`,
     scan: { kind: 'bond', atoms: [0, 1], from: 0.85, to: 2.4, steps: 32 },
   },
   {
-    id: 'hcn', name: 'Hydrogen cyanide', formula: 'HCN', charge: 0, multiplicity: 1,
+    id: 'hcn', name: 'hydrogen cyanide', formula: 'HCN', charge: 0, multiplicity: 1,
     atoms: [
       { sym: 'H', xyz: [0, 0, -1.064] },
       { sym: 'C', xyz: [0, 0, 0] },
@@ -161,17 +161,17 @@ export const MOLECULES: Molecule[] = [
     scan: { kind: 'bond', atoms: [1, 2], from: 0.9, to: 2.2, steps: 27 },
   },
   {
-    id: 'h2co', name: 'Formaldehyde', formula: 'H₂CO', charge: 0, multiplicity: 1,
+    id: 'h2co', name: 'formaldehyde', formula: 'H₂CO', charge: 0, multiplicity: 1,
     atoms: formaldehyde(1.205, 1.111, 116.133), geometry: 'r(CO) = 1.205 Å, r(CH) = 1.111 Å, ∠HCH = 116.133°', source: `${CCCBDB} (Gurvich)`,
     scan: { kind: 'bond', atoms: [0, 1], from: 0.95, to: 2.4, steps: 30 },
   },
   {
-    id: 'c2h4', name: 'Ethylene', formula: 'C₂H₄', charge: 0, multiplicity: 1,
+    id: 'c2h4', name: 'ethylene', formula: 'C₂H₄', charge: 0, multiplicity: 1,
     atoms: ethylene(1.339, 1.086, 117.6), geometry: 'r(CC) = 1.339 Å, r(CH) = 1.086 Å, ∠HCH = 117.6°', source: `${CCCBDB} (Herzberg 1966)`,
     scan: { kind: 'bond', atoms: [1, 0], from: 1.1, to: 2.6, steps: 31, move: [2, 3] },
   },
   {
-    id: 'c6h6', name: 'Benzene', formula: 'C₆H₆', charge: 0, multiplicity: 1,
+    id: 'c6h6', name: 'benzene', formula: 'C₆H₆', charge: 0, multiplicity: 1,
     atoms: benzene(1.397, 1.084), geometry: 'r(CC) = 1.397 Å, r(CH) = 1.084 Å, D6h', source: `${CCCBDB} (Herzberg 1966)`,
     scan: { kind: 'bond', atoms: [0, 6], from: 0.8, to: 2.4, steps: 17 },
   },
