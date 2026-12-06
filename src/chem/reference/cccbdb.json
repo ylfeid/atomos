@@ -1,0 +1,1067 @@
+{
+ "source": "NIST Computational Chemistry Comparison and Benchmark DataBase (CCCBDB), Release 22, NIST SRD 101",
+ "url": "https://cccbdb.nist.gov/",
+ "retrieved": "2026-12-06",
+ "method": "HF/6-31G*",
+ "molecules": {
+  "h2": {
+   "coords": [
+    {
+     "label": "rHH",
+     "kind": "r",
+     "elements": [
+      "H",
+      "H"
+     ],
+     "hf": 0.73,
+     "exp": 0.7414
+    }
+   ],
+   "exp_internal": {
+    "rHH": 0.741
+   },
+   "exp_refs": [],
+   "hf_frequencies": [
+    {
+     "mode": 1,
+     "sym": "Σ g",
+     "freq": 4646.0,
+     "scaled": 4175.0,
+     "ir": 0.0
+    }
+   ],
+   "exp_fundamentals": [
+    {
+     "mode": 1,
+     "sym": "Σ g",
+     "fundamental": 4161.0
+    }
+   ]
+  },
+  "lih": {
+   "coords": [
+    {
+     "label": "rLiH",
+     "kind": "r",
+     "elements": [
+      "Li",
+      "H"
+     ],
+     "hf": 1.6356,
+     "exp": 1.5949
+    }
+   ],
+   "exp_internal": {
+    "rLiH": 1.595
+   },
+   "exp_refs": [],
+   "hf_frequencies": [
+    {
+     "mode": 1,
+     "sym": "Σ",
+     "freq": 1416.0,
+     "scaled": 1272.0,
+     "ir": 192.451
+    }
+   ],
+   "exp_fundamentals": [
+    {
+     "mode": 1,
+     "sym": "Σ",
+     "fundamental": 1360.0
+    }
+   ]
+  },
+  "hf": {
+   "coords": [
+    {
+     "label": "rFH",
+     "kind": "r",
+     "elements": [
+      "F",
+      "H"
+     ],
+     "hf": 0.9109,
+     "exp": 0.9168
+    }
+   ],
+   "exp_internal": {
+    "rHF": 0.917
+   },
+   "exp_refs": [],
+   "hf_frequencies": [
+    {
+     "mode": 1,
+     "sym": "Σ",
+     "freq": 4359.0,
+     "scaled": 3916.0,
+     "ir": 141.481
+    }
+   ],
+   "exp_fundamentals": [
+    {
+     "mode": 1,
+     "sym": "Σ",
+     "fundamental": 3961.0
+    }
+   ]
+  },
+  "h2o": {
+   "coords": [
+    {
+     "label": "rOH",
+     "kind": "r",
+     "elements": [
+      "O",
+      "H"
+     ],
+     "hf": 0.9473,
+     "exp": 0.9578
+    },
+    {
+     "label": "∠HOH",
+     "kind": "a",
+     "elements": [
+      "H",
+      "O",
+      "H"
+     ],
+     "hf": 105.486,
+     "exp": 104.48
+    }
+   ],
+   "exp_internal": {
+    "rOH": 0.958,
+    "aHOH": 104.4776
+   },
+   "exp_refs": [
+    "1979Hoy/Bun:1"
+   ],
+   "hf_frequencies": [
+    {
+     "mode": 1,
+     "sym": "A 1",
+     "freq": 4071.0,
+     "scaled": 3658.0,
+     "ir": 18.211
+    },
+    {
+     "mode": 2,
+     "sym": "A 1",
+     "freq": 1827.0,
+     "scaled": 1641.0,
+     "ir": 107.255
+    },
+    {
+     "mode": 3,
+     "sym": "B 2",
+     "freq": 4189.0,
+     "scaled": 3764.0,
+     "ir": 58.072
+    }
+   ],
+   "exp_fundamentals": [
+    {
+     "mode": 1,
+     "sym": "A 1",
+     "fundamental": 3657.0
+    },
+    {
+     "mode": 2,
+     "sym": "A 1",
+     "fundamental": 1595.0
+    },
+    {
+     "mode": 3,
+     "sym": "B 2",
+     "fundamental": 3756.0
+    }
+   ]
+  },
+  "nh3": {
+   "coords": [
+    {
+     "label": "rNH",
+     "kind": "r",
+     "elements": [
+      "N",
+      "H"
+     ],
+     "hf": 1.0025,
+     "exp": 1.0124
+    },
+    {
+     "label": "∠HNH",
+     "kind": "a",
+     "elements": [
+      "H",
+      "N",
+      "H"
+     ],
+     "hf": 107.178,
+     "exp": 106.67
+    }
+   ],
+   "exp_internal": {
+    "rNH": 1.012,
+    "aHNH": 106.67,
+    "aXNH": 112.15
+   },
+   "exp_refs": [
+    "1966Herzberg"
+   ],
+   "hf_frequencies": [
+    {
+     "mode": 1,
+     "sym": "A 1",
+     "freq": 3690.0,
+     "scaled": 3315.0,
+     "ir": 0.32
+    },
+    {
+     "mode": 2,
+     "sym": "A 1",
+     "freq": 1209.0,
+     "scaled": 1086.0,
+     "ir": 218.264
+    },
+    {
+     "mode": 3,
+     "sym": "E",
+     "freq": 3823.0,
+     "scaled": 3435.0,
+     "ir": 0.938
+    },
+    {
+     "mode": 4,
+     "sym": "E",
+     "freq": 1849.0,
+     "scaled": 1662.0,
+     "ir": 42.667
+    }
+   ],
+   "exp_fundamentals": [
+    {
+     "mode": 1,
+     "sym": "A 1",
+     "fundamental": 3337.0
+    },
+    {
+     "mode": 2,
+     "sym": "A 1",
+     "fundamental": 950.0
+    },
+    {
+     "mode": 3,
+     "sym": "E",
+     "fundamental": 3444.0
+    },
+    {
+     "mode": 4,
+     "sym": "E",
+     "fundamental": 1627.0
+    }
+   ]
+  },
+  "ch4": {
+   "coords": [
+    {
+     "label": "rCH",
+     "kind": "r",
+     "elements": [
+      "C",
+      "H"
+     ],
+     "hf": 1.0837,
+     "exp": 1.087
+    }
+   ],
+   "exp_internal": {
+    "rCH": 1.087,
+    "aHCH": 109.471
+   },
+   "exp_refs": [
+    "1979Hir:213"
+   ],
+   "hf_frequencies": [
+    {
+     "mode": 1,
+     "sym": "A 1",
+     "freq": 3197.0,
+     "scaled": 2873.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 2,
+     "sym": "E",
+     "freq": 1703.0,
+     "scaled": 1530.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 3,
+     "sym": "T 2",
+     "freq": 3302.0,
+     "scaled": 2967.0,
+     "ir": 119.456
+    },
+    {
+     "mode": 4,
+     "sym": "T 2",
+     "freq": 1488.0,
+     "scaled": 1337.0,
+     "ir": 30.837
+    }
+   ],
+   "exp_fundamentals": [
+    {
+     "mode": 1,
+     "sym": "A 1",
+     "fundamental": 2917.0
+    },
+    {
+     "mode": 2,
+     "sym": "E",
+     "fundamental": 1534.0
+    },
+    {
+     "mode": 3,
+     "sym": "T 2",
+     "fundamental": 3019.0
+    },
+    {
+     "mode": 4,
+     "sym": "T 2",
+     "fundamental": 1306.0
+    }
+   ]
+  },
+  "n2": {
+   "coords": [
+    {
+     "label": "rNN",
+     "kind": "r",
+     "elements": [
+      "N",
+      "N"
+     ],
+     "hf": 1.0784,
+     "exp": 1.0976
+    }
+   ],
+   "exp_internal": {
+    "rNN": 1.098
+   },
+   "exp_refs": [],
+   "hf_frequencies": [
+    {
+     "mode": 1,
+     "sym": "Σ g",
+     "freq": 2758.0,
+     "scaled": 2478.0,
+     "ir": 0.0
+    }
+   ],
+   "exp_fundamentals": [
+    {
+     "mode": 1,
+     "sym": "Σ g",
+     "fundamental": 2330.0
+    }
+   ]
+  },
+  "co": {
+   "coords": [
+    {
+     "label": "rCO",
+     "kind": "r",
+     "elements": [
+      "C",
+      "O"
+     ],
+     "hf": 1.1074,
+     "exp": 1.1282
+    }
+   ],
+   "exp_internal": {
+    "rCO": 1.128
+   },
+   "exp_refs": [],
+   "hf_frequencies": [
+    {
+     "mode": 1,
+     "sym": "Σ",
+     "freq": 2439.0,
+     "scaled": 2191.0,
+     "ir": 137.911
+    }
+   ],
+   "exp_fundamentals": [
+    {
+     "mode": 1,
+     "sym": "Σ",
+     "fundamental": 2143.0
+    }
+   ]
+  },
+  "hcn": {
+   "coords": [
+    {
+     "label": "rCH",
+     "kind": "r",
+     "elements": [
+      "C",
+      "H"
+     ],
+     "hf": 1.0593,
+     "exp": 1.064
+    },
+    {
+     "label": "rCN",
+     "kind": "r",
+     "elements": [
+      "C",
+      "N"
+     ],
+     "hf": 1.1325,
+     "exp": 1.156
+    }
+   ],
+   "exp_internal": {
+    "rCH": 1.064,
+    "rCN": 1.156
+   },
+   "exp_refs": [
+    "1966Herzberg"
+   ],
+   "hf_frequencies": [
+    {
+     "mode": 1,
+     "sym": "Σ",
+     "freq": 3676.0,
+     "scaled": 3303.0,
+     "ir": 60.718
+    },
+    {
+     "mode": 2,
+     "sym": "Σ",
+     "freq": 2438.0,
+     "scaled": 2191.0,
+     "ir": 11.812
+    },
+    {
+     "mode": 3,
+     "sym": "Π",
+     "freq": 891.0,
+     "scaled": 801.0,
+     "ir": 76.147
+    }
+   ],
+   "exp_fundamentals": [
+    {
+     "mode": 1,
+     "sym": "Σ",
+     "fundamental": 3312.0
+    },
+    {
+     "mode": 2,
+     "sym": "Σ",
+     "fundamental": 2089.0
+    },
+    {
+     "mode": 3,
+     "sym": "Π",
+     "fundamental": 712.0
+    }
+   ]
+  },
+  "h2co": {
+   "coords": [
+    {
+     "label": "rCO",
+     "kind": "r",
+     "elements": [
+      "C",
+      "O"
+     ],
+     "hf": 1.1845,
+     "exp": 1.205
+    },
+    {
+     "label": "rCH",
+     "kind": "r",
+     "elements": [
+      "C",
+      "H"
+     ],
+     "hf": 1.0915,
+     "exp": 1.111
+    },
+    {
+     "label": "∠HCH",
+     "kind": "a",
+     "elements": [
+      "H",
+      "C",
+      "H"
+     ],
+     "hf": 115.73,
+     "exp": 116.139
+    }
+   ],
+   "exp_internal": {
+    "rCH": 1.111,
+    "rCO": 1.205,
+    "aHCH": 116.133,
+    "aHCO": 121.9
+   },
+   "exp_refs": [
+    "Gurvich"
+   ],
+   "hf_frequencies": [
+    {
+     "mode": 1,
+     "sym": "A 1",
+     "freq": 3161.0,
+     "scaled": 2840.0,
+     "ir": 49.586
+    },
+    {
+     "mode": 2,
+     "sym": "A 1",
+     "freq": 2027.0,
+     "scaled": 1821.0,
+     "ir": 149.958
+    },
+    {
+     "mode": 3,
+     "sym": "A 1",
+     "freq": 1679.0,
+     "scaled": 1509.0,
+     "ir": 8.676
+    },
+    {
+     "mode": 4,
+     "sym": "B 1",
+     "freq": 1336.0,
+     "scaled": 1200.0,
+     "ir": 0.373
+    },
+    {
+     "mode": 5,
+     "sym": "B 2",
+     "freq": 3233.0,
+     "scaled": 2905.0,
+     "ir": 135.536
+    },
+    {
+     "mode": 6,
+     "sym": "B 2",
+     "freq": 1383.0,
+     "scaled": 1243.0,
+     "ir": 23.119
+    }
+   ],
+   "exp_fundamentals": [
+    {
+     "mode": 1,
+     "sym": "A 1",
+     "fundamental": 2782.0
+    },
+    {
+     "mode": 2,
+     "sym": "A 1",
+     "fundamental": 1746.0
+    },
+    {
+     "mode": 3,
+     "sym": "A 1",
+     "fundamental": 1500.0
+    },
+    {
+     "mode": 4,
+     "sym": "B 1",
+     "fundamental": 1167.0
+    },
+    {
+     "mode": 5,
+     "sym": "B 2",
+     "fundamental": 2843.0
+    },
+    {
+     "mode": 6,
+     "sym": "B 2",
+     "fundamental": 1249.0
+    }
+   ]
+  },
+  "c2h4": {
+   "coords": [
+    {
+     "label": "rCC",
+     "kind": "r",
+     "elements": [
+      "C",
+      "C"
+     ],
+     "hf": 1.317,
+     "exp": 1.339
+    },
+    {
+     "label": "rCH",
+     "kind": "r",
+     "elements": [
+      "C",
+      "H"
+     ],
+     "hf": 1.0759,
+     "exp": 1.086
+    },
+    {
+     "label": "∠HCH",
+     "kind": "a",
+     "elements": [
+      "H",
+      "C",
+      "H"
+     ],
+     "hf": 116.372,
+     "exp": 117.597
+    }
+   ],
+   "exp_internal": {
+    "rCC": 1.339,
+    "rCH": 1.086,
+    "aHCH": 117.6,
+    "aHCC": 121.2
+   },
+   "exp_refs": [
+    "1966Herzberg"
+   ],
+   "hf_frequencies": [
+    {
+     "mode": 1,
+     "sym": "A g",
+     "freq": 3345.0,
+     "scaled": 3005.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 2,
+     "sym": "A g",
+     "freq": 1856.0,
+     "scaled": 1668.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 3,
+     "sym": "A g",
+     "freq": 1497.0,
+     "scaled": 1345.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 4,
+     "sym": "A u",
+     "freq": 1155.0,
+     "scaled": 1037.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 5,
+     "sym": "B 1u",
+     "freq": 3321.0,
+     "scaled": 2984.0,
+     "ir": 25.154
+    },
+    {
+     "mode": 6,
+     "sym": "B 1u",
+     "freq": 1610.0,
+     "scaled": 1447.0,
+     "ir": 5.915
+    },
+    {
+     "mode": 7,
+     "sym": "B 2g",
+     "freq": 1099.0,
+     "scaled": 988.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 8,
+     "sym": "B 2u",
+     "freq": 3421.0,
+     "scaled": 3074.0,
+     "ir": 40.354
+    },
+    {
+     "mode": 9,
+     "sym": "B 2u",
+     "freq": 897.0,
+     "scaled": 806.0,
+     "ir": 0.214
+    },
+    {
+     "mode": 10,
+     "sym": "B 3g",
+     "freq": 3395.0,
+     "scaled": 3051.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 11,
+     "sym": "B 3g",
+     "freq": 1352.0,
+     "scaled": 1215.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 12,
+     "sym": "B 3u",
+     "freq": 1095.0,
+     "scaled": 984.0,
+     "ir": 101.186
+    }
+   ],
+   "exp_fundamentals": [
+    {
+     "mode": 1,
+     "sym": "A g",
+     "fundamental": 3026.0
+    },
+    {
+     "mode": 2,
+     "sym": "A g",
+     "fundamental": 1623.0
+    },
+    {
+     "mode": 3,
+     "sym": "A g",
+     "fundamental": 1342.0
+    },
+    {
+     "mode": 4,
+     "sym": "A u",
+     "fundamental": 1023.0
+    },
+    {
+     "mode": 5,
+     "sym": "B 1u",
+     "fundamental": 2989.0
+    },
+    {
+     "mode": 6,
+     "sym": "B 1u",
+     "fundamental": 1444.0
+    },
+    {
+     "mode": 7,
+     "sym": "B 2g",
+     "fundamental": 940.0
+    },
+    {
+     "mode": 8,
+     "sym": "B 2u",
+     "fundamental": 3105.0
+    },
+    {
+     "mode": 9,
+     "sym": "B 2u",
+     "fundamental": 826.0
+    },
+    {
+     "mode": 10,
+     "sym": "B 3g",
+     "fundamental": 3086.0
+    },
+    {
+     "mode": 11,
+     "sym": "B 3g",
+     "fundamental": 1217.0
+    },
+    {
+     "mode": 12,
+     "sym": "B 3u",
+     "fundamental": 949.0
+    }
+   ]
+  },
+  "c6h6": {
+   "coords": [
+    {
+     "label": "rCC",
+     "kind": "r",
+     "elements": [
+      "C",
+      "C"
+     ],
+     "hf": 1.3862,
+     "exp": 1.397
+    },
+    {
+     "label": "rCH",
+     "kind": "r",
+     "elements": [
+      "C",
+      "H"
+     ],
+     "hf": 1.0755,
+     "exp": 1.084
+    }
+   ],
+   "exp_internal": {
+    "rCC": 1.397,
+    "rCH": 1.084
+   },
+   "exp_refs": [
+    "1966Herzberg"
+   ],
+   "hf_frequencies": [
+    {
+     "mode": 1,
+     "sym": "A 1g",
+     "freq": 3391.0,
+     "scaled": 3046.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 2,
+     "sym": "A 1g",
+     "freq": 1084.0,
+     "scaled": 974.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 3,
+     "sym": "A 2g",
+     "freq": 1508.0,
+     "scaled": 1355.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 4,
+     "sym": "A 2u",
+     "freq": 764.0,
+     "scaled": 687.0,
+     "ir": 107.213
+    },
+    {
+     "mode": 5,
+     "sym": "B 1u",
+     "freq": 3349.0,
+     "scaled": 3009.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 6,
+     "sym": "B 1u",
+     "freq": 1097.0,
+     "scaled": 985.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 7,
+     "sym": "B 2g",
+     "freq": 1136.0,
+     "scaled": 1021.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 8,
+     "sym": "B 2g",
+     "freq": 777.0,
+     "scaled": 698.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 9,
+     "sym": "B 2u",
+     "freq": 1351.0,
+     "scaled": 1214.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 10,
+     "sym": "B 2u",
+     "freq": 1197.0,
+     "scaled": 1076.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 11,
+     "sym": "E 1g",
+     "freq": 961.0,
+     "scaled": 864.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 12,
+     "sym": "E 1u",
+     "freq": 3379.0,
+     "scaled": 3036.0,
+     "ir": 125.434
+    },
+    {
+     "mode": 13,
+     "sym": "E 1u",
+     "freq": 1652.0,
+     "scaled": 1484.0,
+     "ir": 23.255
+    },
+    {
+     "mode": 14,
+     "sym": "E 1u",
+     "freq": 1142.0,
+     "scaled": 1026.0,
+     "ir": 5.788
+    },
+    {
+     "mode": 15,
+     "sym": "E 2g",
+     "freq": 3360.0,
+     "scaled": 3019.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 16,
+     "sym": "E 2g",
+     "freq": 1797.0,
+     "scaled": 1615.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 17,
+     "sym": "E 2g",
+     "freq": 1294.0,
+     "scaled": 1163.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 18,
+     "sym": "E 2g",
+     "freq": 665.0,
+     "scaled": 598.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 19,
+     "sym": "E 2u",
+     "freq": 1100.0,
+     "scaled": 989.0,
+     "ir": 0.0
+    },
+    {
+     "mode": 20,
+     "sym": "E 2u",
+     "freq": 453.0,
+     "scaled": 407.0,
+     "ir": 0.0
+    }
+   ],
+   "exp_fundamentals": [
+    {
+     "mode": 1,
+     "sym": "A 1g",
+     "fundamental": 3062.0
+    },
+    {
+     "mode": 2,
+     "sym": "A 1g",
+     "fundamental": 992.0
+    },
+    {
+     "mode": 3,
+     "sym": "A 2g",
+     "fundamental": 1326.0
+    },
+    {
+     "mode": 4,
+     "sym": "A 2u",
+     "fundamental": 673.0
+    },
+    {
+     "mode": 5,
+     "sym": "B 1u",
+     "fundamental": 3068.0
+    },
+    {
+     "mode": 6,
+     "sym": "B 1u",
+     "fundamental": 1010.0
+    },
+    {
+     "mode": 7,
+     "sym": "B 2g",
+     "fundamental": 995.0
+    },
+    {
+     "mode": 8,
+     "sym": "B 2g",
+     "fundamental": 703.0
+    },
+    {
+     "mode": 9,
+     "sym": "B 2u",
+     "fundamental": 1310.0
+    },
+    {
+     "mode": 10,
+     "sym": "B 2u",
+     "fundamental": 1150.0
+    },
+    {
+     "mode": 11,
+     "sym": "E 1g",
+     "fundamental": 849.0
+    },
+    {
+     "mode": 12,
+     "sym": "E 1u",
+     "fundamental": 3063.0
+    },
+    {
+     "mode": 13,
+     "sym": "E 1u",
+     "fundamental": 1486.0
+    },
+    {
+     "mode": 14,
+     "sym": "E 1u",
+     "fundamental": 1038.0
+    },
+    {
+     "mode": 15,
+     "sym": "E 2g",
+     "fundamental": 3047.0
+    },
+    {
+     "mode": 16,
+     "sym": "E 2g",
+     "fundamental": 1596.0
+    },
+    {
+     "mode": 17,
+     "sym": "E 2g",
+     "fundamental": 1178.0
+    },
+    {
+     "mode": 18,
+     "sym": "E 2g",
+     "fundamental": 606.0
+    },
+    {
+     "mode": 19,
+     "sym": "E 2u",
+     "fundamental": 975.0
+    },
+    {
+     "mode": 20,
+     "sym": "E 2u",
+     "fundamental": 410.0
+    }
+   ]
+  }
+ },
+ "scale_factor": 0.8985
+}
